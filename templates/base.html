@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deadline Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#f4f5f7; margin:0; color:#222; }
+    nav { background:#2b4c7e; color:#fff; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; }
+    nav a { color:#fff; text-decoration:none; margin-left:14px; }
+    main { max-width:720px; margin:24px auto; padding:0 16px; }
+    .card { background:#fff; border-radius:8px; padding:18px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+    input, button { padding:8px 10px; margin:4px 0; font-size:14px; }
+    input { border:1px solid #ccc; border-radius:4px; }
+    button { background:#2b4c7e; color:#fff; border:0; border-radius:4px; cursor:pointer; }
+    button.small { padding:4px 8px; font-size:12px; }
+    button.red { background:#b3402f; }
+    .task { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee; }
+    .done .name { text-decoration:line-through; color:#999; }
+    .late { color:#b3402f; font-weight:600; }
+    .flash { background:#fff3cd; padding:10px; border-radius:4px; margin-bottom:12px; }
+    form.inline { display:inline; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Deadline Tracker</strong>
+    <div>
+      {% if session.username %}
+        {{ session.username }} <a href="{{ url_for('logout') }}">Log out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('register') }}">Sign up</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main>
+    {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

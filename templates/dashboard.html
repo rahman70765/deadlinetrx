@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Add a deadline</h3>
+  <form method="post" action="{{ url_for('add_task') }}">
+    <input name="title" placeholder="e.g. Python assignment" required>
+    <input name="course" placeholder="Course (optional)">
+    <input name="due_date" type="date" required>
+    <button>Add</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Your deadlines</h3>
+  {% if not tasks %}<p>Nothing here yet. Add your first one above.</p>{% endif %}
+  {% for t in tasks %}
+  <div class="task {{ 'done' if t.done }}">
+    <div class="name">
+      {{ t.title }}{% if t.course %} <small>({{ t.course }})</small>{% endif %}<br>
+      <small class="{{ 'late' if (t.due_date < today and not t.done) }}">
+        Due {{ t.due_date }}{% if t.due_date < today and not t.done %} - overdue{% endif %}
+      </small>
+    </div>
+    <div>
+      <form class="inline" method="post" action="{{ url_for('toggle', task_id=t.id) }}">
+        <button class="small">{{ 'Undo' if t.done else 'Done' }}</button>
+      </form>
+      <form class="inline" method="post" action="{{ url_for('delete', task_id=t.id) }}">
+        <button class="small red">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
